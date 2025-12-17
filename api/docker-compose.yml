@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  backend:
+    image: onefoldtech/backend:latest
+    container_name: equipment-backend
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATA_MONGODB_URI: mongodb://${MONGO_USER}:${MONGO_PASS}@mongodb:27017/equipment_db?authSource=admin
+    volumes:
+      - uploads_data:/app/uploads
+    networks:
+      - equipment-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  equipment-network:
+    external: true
+
+volumes:
+  uploads_data:

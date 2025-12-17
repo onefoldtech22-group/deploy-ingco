@@ -1,0 +1,13 @@
+services:
+ mongodb:
+  image: mongo:7.0
+  container_name: equipment-mongodb
+  restart: unless-stopped
+  environment:
+    MONGO_INITDB_ROOT_USERNAME: root
+    MONGO_INITDB_ROOT_PASSWORD: rootpass
+    MONGO_INITDB_DATABASE: equipment_db
+  volumes:
+    - mongodb_data:/data/db
+  networks:
+    - equipment-network
